@@ -6,3 +6,5 @@ def fizzbuzz(number):
     if number % 5 == 0:
         return "Buzz"
     return str(number)
+
+print(fizzbuzz(77))
