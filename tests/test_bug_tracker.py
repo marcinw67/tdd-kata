@@ -25,12 +25,12 @@ def test_reported_bug_has_given_title_and_severity(tracker):
     assert bug.title == "Crash on checkout"
     assert bug.severity == "critical"
 
-def test_defalut_serverity_is_medium(tracker):
+def test_defalut_severity_is_medium(tracker):
     bug_id = tracker.report("Typo on home page")
-    assert tracker.get(bug_id).serverity == "medium"
+    assert tracker.get(bug_id).severity == "medium"
 #R3
-def test_unknown_serverity_raises_error(tracker):
-    with pytest.rises(ValueError, match="Unknown serverity"):
+def test_unknown_severity_raises_error(tracker):
+    with pytest.raises(ValueError, match="Unknown severity"):
         tracker.report("Something", "blocker")
 #R4
 @pytest.mark.parametrize("title", ["", "   "])
